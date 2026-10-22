@@ -302,6 +302,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UIManager
       objectReference: {fileID: 0}
+    - target: {fileID: 2141159489124413925, guid: 05746bac623190c4283645adef65e58a, type: 3}
+      propertyPath: '_uiWindows.Array.data[0]'
+      value: 
+      objectReference: {fileID: 7498564104517001523}
     - target: {fileID: 8744187091784371068, guid: 05746bac623190c4283645adef65e58a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 628.70264
@@ -347,6 +351,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05746bac623190c4283645adef65e58a, type: 3}
+--- !u!114 &7498564104517001523 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6852201221965672930, guid: 05746bac623190c4283645adef65e58a, type: 3}
+  m_PrefabInstance: {fileID: 7498564104517001522}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1a4bf032cd96e4181e5080595e2217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuUI
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
