@@ -774,7 +774,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6923105838811563205, guid: 4f9afa376e3b1f24eba3f9040c3b568d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5514852901778003261}
   m_SourcePrefab: {fileID: 100100000, guid: 4f9afa376e3b1f24eba3f9040c3b568d, type: 3}
 --- !u!224 &5514852901778003256 stripped
 RectTransform:
@@ -808,6 +811,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
+--- !u!1 &5514852901778003260 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6923105838811563205, guid: 4f9afa376e3b1f24eba3f9040c3b568d, type: 3}
+  m_PrefabInstance: {fileID: 5514852901778003255}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5514852901778003261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5514852901778003260}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efe691f472769ca4ab7e4bd18616763a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuButton
+  actionType: 1
+  targetName: Menu
 --- !u!1001 &8160633516404220256
 PrefabInstance:
   m_ObjectHideFlags: 0
