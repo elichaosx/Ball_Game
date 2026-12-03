@@ -6,7 +6,9 @@ public class LevelSpawner : MonoBehaviour
     [SerializeField] private Transform firstRing;
     [SerializeField] private GameObject ringPrefab;
     [SerializeField] private GameObject starPrefab;
+    [SerializeField] private GameObject colorSwitcherPrefab;
     [SerializeField] private float verticalSpacing = 9f;
+    [SerializeField] private float switcherYOffset = 2f;
     [SerializeField] private float spawnAheadDistance = 20f;
     [SerializeField] private float destroyBehindDistance = 15f;
 
@@ -57,8 +59,14 @@ public class LevelSpawner : MonoBehaviour
             if (starPrefab != null)
             {
                 GameObject star = Instantiate(starPrefab, spawnPos, Quaternion.identity);
-                star.transform.SetParent(ring.transform, true);
-                star.transform.localPosition = Vector3.zero;
+                star.tag = "SpawnedObstacle";
+            }
+
+            if (colorSwitcherPrefab != null)
+            {
+                Vector3 switcherPos = new Vector3(spawnX, nextSpawnY + switcherYOffset, 0f);
+                GameObject switcher = Instantiate(colorSwitcherPrefab, switcherPos, Quaternion.identity);
+                switcher.tag = "SpawnedObstacle";
             }
 
             nextSpawnY += verticalSpacing;

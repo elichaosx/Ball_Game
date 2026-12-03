@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 124821999799580700}
   - component: {fileID: 986042602463061788}
-  - component: {fileID: 1725026731382974870}
   - component: {fileID: 4971142891952770331}
   - component: {fileID: 3016190195278072756}
   m_Layer: 0
@@ -95,20 +94,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &1725026731382974870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6366797190024693555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0f6c3eeb1ba6e34499a6e7156a0f6d3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
-  tmpScoreText: {fileID: 0}
-  legacyScoreText: {fileID: 0}
 --- !u!60 &4971142891952770331
 PolygonCollider2D:
   m_ObjectHideFlags: 0
