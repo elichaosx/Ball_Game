@@ -26,7 +26,7 @@ MonoBehaviour:
     pitch: 1
     audioType: 1
   - name: backgroundMusic
-    clip: {fileID: 0}
+    clip: {fileID: 8300000, guid: 094ecb4724cb27641b8727eeaf61712d, type: 3}
     loop: 1
     volume: 1
     pitch: 1

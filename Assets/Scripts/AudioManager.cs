@@ -10,26 +10,18 @@ using AudioType = Dino.Utility.Audio.AudioType;
 
 namespace Dino.Utility.Audio
 {
-    /// <summary>
-    /// Last update 27/04/2025 Dino
-    /// A class that allows you to manage audio.
-    /// </summary>
-
-public class AudioManager : MonoBehaviour
-{
-    #region Singleton
+    public class AudioManager : MonoBehaviour
+    {
+        #region Singleton
         public static AudioManager Instance { get; private set; }
         #endregion
-        
+
         #region serialized fields
 
-        
-        
-        [Header("Audio Manager Data")] 
+        [Header("Audio Manager Data")]
         [SerializeField]
         private AudioManagerData _audioManagerData;
 
-        
         [Header("Audio Test")]
         public string _soundNameTest;
 
@@ -51,7 +43,6 @@ public class AudioManager : MonoBehaviour
             set => _audioManagerData = value;
         }
 
-
         #region unity methods
 
         void Awake()
@@ -63,26 +54,21 @@ public class AudioManager : MonoBehaviour
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
-
         }
 
         private void Start()
         {
             Initialize();
+            PlaySound("backgroundMusic");
         }
 
         private void Update()
         {
-           
-            
         }
 
-        
         #endregion
 
         #region private methods
-        
-       
 
         private AudioSource FindAudioSource(AudioClip clip)
         {
@@ -97,8 +83,6 @@ public class AudioManager : MonoBehaviour
             PrepareLists();
         }
 
-        
-
         private void PrepareLists()
         {
             _sfxAudioData = _audioManagerData.audioData.FindAll(x => x.audioType == AudioType.SFX);
@@ -110,17 +94,18 @@ public class AudioManager : MonoBehaviour
             switch (audioType)
             {
                 case AudioType.Music:
+                    audioSource.outputAudioMixerGroup = _audioManagerData.MusicAudioMixerGroup;
                     break;
                 case AudioType.SFX:
                     audioSource.outputAudioMixerGroup = _audioManagerData.SfxAudioMixerGroup;
                     break;
                 case AudioType.Ambience:
+                    audioSource.outputAudioMixerGroup = _audioManagerData.AmbienceAudioMixerGroup;
                     break;
             }
         }
-        
-        #endregion
 
+        #endregion
 
         #region public methdos
 
@@ -169,7 +154,7 @@ public class AudioManager : MonoBehaviour
                 audioSource.Stop();
             }
         }
-        
+
         public void UpdateAudioMixerGroupVolume(float value, AudioType audioType)
         {
             float volume = value;
@@ -185,18 +170,16 @@ public class AudioManager : MonoBehaviour
                 case AudioType.Ambience:
                     _audioManagerData.AmbienceAudioMixerGroup.audioMixer.SetFloat(_audioManagerData.AmbienceVolumeParameterName, Mathf.Lerp(-80f, 20f, volume));
                     break;
-                
             }
         }
 
         #endregion
-        
+
         [Button]
         void TestSound()
         {
             PlaySound(_soundNameTest);
             Debug.Log("Playing sound: " + _soundNameTest);
-            
         }
     }
 }

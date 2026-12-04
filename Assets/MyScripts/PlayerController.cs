@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Dino.Utility.Audio;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,6 +21,7 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private float jumpVelocity = 5.5f;
     [SerializeField] private float maxUpSpeed = 6f;
+    [SerializeField] private string jumpSoundName = "click";
     [SerializeField] private List<ColorEntry> colorPalette = new List<ColorEntry>();
 
     private Rigidbody2D rb;
@@ -78,6 +80,11 @@ public class PlayerController : MonoBehaviour
     private void Jump()
     {
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpVelocity);
+
+        if (AudioManager.Instance != null && !string.IsNullOrEmpty(jumpSoundName))
+        {
+            AudioManager.Instance.PlaySound(jumpSoundName);
+        }
     }
 
     public void SwitchColor()

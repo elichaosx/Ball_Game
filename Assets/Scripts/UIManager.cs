@@ -1,58 +1,57 @@
-using UnityEngine;
 using System.Collections.Generic;
 using NaughtyAttributes;
+using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
     [SerializeField] private List<UIWindow> _uiWindows;
-        public List<UIWindow> UIWindows => _uiWindows;
-        public static UIManager Instance { get; private set; }
-        private void Awake()
+
+    public List<UIWindow> UIWindows => _uiWindows;
+    public static UIManager Instance { get; private set; }
+
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
         {
-            if (Instance != null && Instance != this)
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
+    }
+
+    private void Start()
+    {
+    }
+
+    public void ShowWindow(string windowName)
+    {
+        foreach (var window in _uiWindows)
+        {
+            if (window != null && window.Id == windowName)
             {
-                Destroy(this.gameObject);
+                Debug.Log($"Showing window: {windowName}");
+                window.Show();
                 return;
             }
-            Instance = this;
-            DontDestroyOnLoad(this.gameObject);
         }
-    
-        void Start()
+
+        Debug.LogError("Window not found: " + windowName);
+    }
+
+    public void HideWindow(string windowName)
+    {
+        foreach (var window in _uiWindows)
         {
-        }
-    
-        public void ShowWindow(string windowName)
-        {
-            foreach (var window in _uiWindows)
+            if (window != null && window.Id == windowName)
             {
-                if (window.Id == windowName)
-                {
-                    Debug.Log($"Showing window: {windowName}");
-                    window.Show();
-                    break;
-                }
-                else
-                {
-                    Debug.LogError("Window not found: " + windowName);
-                }
+                Debug.Log($"Hiding window: {windowName}");
+                window.Hide();
+                return;
             }
         }
-    
-        public void HideWindow(string windowName)
-        {
-            foreach (var window in _uiWindows)
-            {
-                if (window.Id == windowName)
-                {
-                    Debug.Log($"Hiding window: {windowName}");
-                    window.Hide();
-                    break;
-                }
-                else
-                {
-                    Debug.LogError("Window not found: " + windowName);
-                }
-            }
-        }
+
+        Debug.LogError("Window not found: " + windowName);
+    }
 }
